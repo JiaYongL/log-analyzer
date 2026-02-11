@@ -1,0 +1,13 @@
+2024-01-15 09:00:00.123 Application started
+2024-01-15 09:00:01.456 [START: LOGIN] User alice attempting login from 192.168.1.100
+2024-01-15 09:00:02.000 Authentication successful: alice
+2024-01-15 09:00:02.234Z [END: LOGIN] User alice logged in successfully
+2024-01-15 09:00:05.000 === QUERY START === SELECT * FROM users WHERE id = 123
+2024-01-15 09:00:05.050 Query executing...
+2024-01-15 09:00:05.150 === QUERY END === Query returned 1 row(s)
+2024-01-15 09:00:10.000 [START: LOGIN] User bob attempting login from 192.168.1.101
+2024-01-15 09:00:11.000 Authentication successful: bob
+2024-01-15 09:00:11.500 [END: LOGIN] User bob logged in successfully
+2024-01-15 09:00:15.000 === QUERY START === SELECT * FROM orders WHERE user_id = 456
+2024-01-15 09:00:15.100 Query executing...
+2024-01-15 09:00:16.000 === QUERY END === Query returned 25 row(s)

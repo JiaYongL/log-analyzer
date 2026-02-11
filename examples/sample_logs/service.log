@@ -1,0 +1,4 @@
+2024-01-15 09:00:03.000 Service worker started
+2024-01-15 09:00:04.000 TIMING: API_REQUEST_START GET https://api.example.com/users
+2024-01-15 09:00:04.500 API response received: 200 OK
+2024-01-15 09:00:04.750 TIMING: API_REQUEST_END API call completed

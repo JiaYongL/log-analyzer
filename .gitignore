@@ -1,0 +1,5 @@
+/dist
+/.claude
+/.reports
+/.pytest_cache
+/htmlcov

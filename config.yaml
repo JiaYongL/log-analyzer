@@ -1,0 +1,55 @@
+# Log Analyzer Configuration File
+# This file defines patterns for extracting timing data from log files
+
+# Global settings
+global:
+  # Optional: Specify timestamp format (strptime format)
+  # If not specified, the tool will auto-detect common formats
+  # timestamp_format: "%Y-%m-%d %H:%M:%S.%f"
+
+  # Scan subdirectories recursively
+  recursive: true
+
+  # File patterns to include
+  file_patterns:
+    - "*.log"
+    # - "*.txt"
+
+  # File encoding
+  encoding: "utf-8"
+
+  # Cross-file event matching settings
+  cross_file_matching:
+    # Enable matching events that span multiple files
+    enabled: true
+
+    # How to order files chronologically
+    # Options: first_timestamp, modification_time, filename, custom
+    file_ordering_strategy: "first_timestamp"
+
+    # Custom file order (only used when strategy is "custom")
+    custom_file_order: []
+
+    # Timeout for unmatched start markers in seconds
+    # Set to null to disable timeout
+    staleness_timeout_seconds: 3600
+
+    # Maximum pending events before forcing flush
+    max_pending_events: 1000
+
+# Feature/event definitions
+features:
+  - name: "user_login"
+    start_pattern: 'START: LOGIN'
+    end_pattern: 'END: LOGIN'
+    description: "User authentication process"
+
+  - name: "database_query"
+    start_pattern: '=== QUERY START ==='
+    end_pattern: '=== QUERY END ==='
+    description: "Database query execution"
+
+  - name: "api_request"
+    start_pattern: 'TIMING: API_REQUEST_START'
+    end_pattern: 'TIMING: API_REQUEST_END'
+    description: "External API call"

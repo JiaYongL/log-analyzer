@@ -1,0 +1,4 @@
+# Note: Start marker is in cross_file1.log
+2024-01-01 11:00:02.000 [END: LOGIN] User charlie completed
+2024-01-01 11:00:05.000 [START: LOGIN] User dave
+# Note: End marker never appears (incomplete event)

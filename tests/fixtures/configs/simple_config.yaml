@@ -1,0 +1,25 @@
+# Simple configuration for testing
+
+global:
+  timestamp_format: "%Y-%m-%d %H:%M:%S.%f"
+  recursive: true
+  file_patterns:
+    - "*.log"
+  encoding: "utf-8"
+
+  cross_file_matching:
+    enabled: true
+    file_ordering_strategy: "first_timestamp"
+    staleness_timeout_seconds: 3600
+    max_pending_events: 1000
+
+features:
+  - name: "user_login"
+    start_pattern: "\\[START: LOGIN\\]"
+    end_pattern: "\\[END: LOGIN\\]"
+    description: "User authentication process"
+
+  - name: "database_query"
+    start_pattern: "=== QUERY START ==="
+    end_pattern: "=== QUERY END ==="
+    description: "Database query execution"

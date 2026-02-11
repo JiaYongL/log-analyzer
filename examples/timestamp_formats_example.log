@@ -1,0 +1,15 @@
+time=2024-01-15 09:00:00.000 INFO START: User login user_id=12345
+time=2024-01-15 09:00:00.500 DEBUG Checking credentials...
+time=2024-01-15 09:00:01.200 INFO END: User login user_id=12345
+[2024-01-15 09:00:05.000] Query started: SELECT * FROM users WHERE id=123
+[2024-01-15 09:00:05.100] Executing query...
+[2024-01-15 09:00:05.500] Query completed: 1 rows returned
+ts: 2024-01-15 09:00:10.000 API_REQ_START endpoint=/api/users
+ts: 2024-01-15 09:00:10.500 Calling external service...
+ts: 2024-01-15 09:00:12.000 API_REQ_END endpoint=/api/users status=200
+Timestamp=2024-01-15 09:00:15.123 START: User login user_id=67890
+Timestamp=2024-01-15 09:00:15.623 Verifying password...
+Timestamp=2024-01-15 09:00:16.323 END: User login user_id=67890
+2024-01-15T09:00:20.000Z START: User login user_id=11111
+2024-01-15T09:00:20.500Z Authentication successful
+2024-01-15T09:00:21.000Z END: User login user_id=11111

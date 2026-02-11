@@ -1,0 +1,6 @@
+2024-01-15 09:01:00.000 Batch job started
+2024-01-15 09:01:00.100 <PROCESSING_BEGIN> Batch ID: batch-2024-01-15-001
+2024-01-15 09:01:00.200 Processing record 1/1000...
+2024-01-15 09:01:30.500 Processing record 1000/1000...
+2024-01-15 09:01:30.600 <PROCESSING_END> Batch completed successfully
+2024-01-15 09:01:31.000 Batch job finished

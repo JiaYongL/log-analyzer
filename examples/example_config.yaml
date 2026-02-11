@@ -1,0 +1,79 @@
+# Log Analyzer Configuration Example
+# This file demonstrates how to configure the log analyzer
+
+# Global settings
+global:
+  # Specify timestamp format (optional, auto-detected if not specified)
+  # Common formats:
+  #   "%Y-%m-%d %H:%M:%S.%f" - 2024-01-01 10:00:00.123
+  #   "%Y-%m-%d %H:%M:%S"   - 2024-01-01 10:00:00
+  #   "%Y-%m-%dT%H:%M:%SZ"   - 2024-01-01T10:00:00Z
+  timestamp_format: "%Y-%m-%d %H:%M:%S.%f"
+
+  # Scan subdirectories recursively
+  recursive: true
+
+  # File patterns to include when scanning directories
+  file_patterns:
+    - "*.log"
+    - "*.txt"
+
+  # File encoding
+  encoding: "utf-8"
+
+  # Cross-file event matching settings
+  cross_file_matching:
+    # Enable matching events that span multiple files
+    enabled: true
+
+    # How to order files chronologically
+    # Options:
+    #   "first_timestamp" - Order by first timestamp found in each file (default)
+    #   "modification_time" - Order by file system modification time
+    #   "filename" - Order by filename lexicographically
+    #   "custom" - Use custom_file_order list below
+    file_ordering_strategy: "first_timestamp"
+
+    # Custom file order (only used when strategy is "custom")
+    # List files in the order they should be processed
+    custom_file_order: []
+
+    # Timeout for unmatched start markers in seconds
+    # Events exceeding this timeout will be marked as stale/incomplete
+    # Set to null to disable timeout checking
+    staleness_timeout_seconds: 3600  # 1 hour
+
+    # Maximum number of pending events before forcing a flush
+    # Prevents memory issues with many unmatched starts
+    max_pending_events: 1000
+
+# Feature/event definitions
+# Each feature defines the patterns that mark the start and end of an event
+features:
+  - name: "user_login"
+    # Regular expression pattern that marks the start of this event
+    start_pattern: "\\[START: LOGIN\\]"
+    # Regular expression pattern that marks the end of this event
+    end_pattern: "\\[END: LOGIN\\]"
+    description: "User authentication process"
+
+  - name: "database_query"
+    start_pattern: "=== QUERY START ==="
+    end_pattern: "=== QUERY END ==="
+    description: "Database query execution"
+
+  - name: "api_request"
+    start_pattern: "TIMING: API_REQUEST_START"
+    end_pattern: "TIMING: API_REQUEST_END"
+    description: "External API call"
+
+  - name: "data_processing"
+    start_pattern: "<PROCESSING_BEGIN>"
+    end_pattern: "<PROCESSING_END>"
+    description: "Data processing job"
+
+# Tips for writing regex patterns:
+# - Backslashes must be escaped in YAML: \\[ becomes \[
+# - Use \\b for word boundaries: \\bSTART\\b
+# - Use .* for wildcards: START.*processing
+# - Test patterns at https://regex101.com/
